@@ -31,14 +31,14 @@ body {
 }
 
 /* Scroll Decay Animation */
-.hidden {
+.reveal-enabled .hidden {
     opacity: 0;
     transform: translateY(30px);
     transition: all 0.8s ease-out;
     will-change: opacity, transform;
 }
 
-.show {
+.reveal-enabled .hidden.show {
     opacity: 1;
     transform: translateY(0);
 }
@@ -254,6 +254,18 @@ section {
     gap: 2rem;
 }
 
+.github-projects {
+    display: contents;
+}
+
+#safarti {
+    scroll-margin-top: 6rem;
+}
+
+#safarti h3 span {
+    font-family: 'Inter', sans-serif;
+}
+
 .project-card:hover {
     background: var(--card-hover-bg);
     border-color: var(--accent-color);
@@ -310,6 +322,10 @@ section {
     margin-bottom: 1.5rem;
     line-height: 1.6;
     flex-grow: 1;
+}
+
+.card-content .project-proof {
+    margin-bottom: 0;
 }
 
 .tech-stack {
@@ -431,6 +447,11 @@ section {
     margin-bottom: 0.5rem;
     font-style: italic;
     color: #bfaec2;
+}
+
+.edu-award {
+    margin-top: 0.75rem;
+    line-height: 1.6;
 }
 
 /* Certifications & Languages */
@@ -603,6 +624,12 @@ section {
     }
 
     /* Typography & Spacing */
+    .hero-card {
+        max-width: 100%;
+        min-width: 0;
+        padding: 2rem 1rem;
+    }
+
     .hero-content h1 {
         font-size: 2.2rem;
     }

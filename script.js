@@ -113,34 +113,30 @@ window.addEventListener('resize', () => {
 });
 
 // Scroll Reveal Animation
-const observerOptions = {
-    threshold: 0.1 // Trigger when 10% of the element is visible
-};
+if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-            // Unobserve to improve scroll performance
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-const hiddenElements = document.querySelectorAll('.hidden');
-hiddenElements.forEach((el) => observer.observe(el));
+    document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+    document.documentElement.classList.add('reveal-enabled');
+}
 
 // Dynamic Projects & Star Counts
-// Dynamic Projects & Star Counts
-const projectsGrid = document.getElementById('projects-grid');
+const githubProjects = document.getElementById('github-projects');
 const username = 'Chikobara';
 
 function renderSkeletons() {
-    projectsGrid.innerHTML = '';
+    githubProjects.replaceChildren();
     for (let i = 0; i < 6; i++) {
         const skeleton = document.createElement('div');
         skeleton.classList.add('skeleton-card');
-        projectsGrid.appendChild(skeleton);
+        githubProjects.appendChild(skeleton);
     }
 }
 
@@ -153,6 +149,7 @@ async function fetchGitHubData() {
 
     try {
         const response = await fetch(`https://api.github.com/users/${username}/repos?sort=stargazers_count&direction=desc&per_page=100`);
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
         const repos = await response.json();
 
         // Priority Projects (Lumos, Memoir-App)
@@ -181,8 +178,8 @@ async function fetchGitHubData() {
         // Sort other repos by stars (strictly)
         filteredOtherRepos.sort((a, b) => b.stargazers_count - a.stargazers_count);
         
-        // Combine: Priority + Top others
-        const spacesLeft = 8 - priorityRepos.length;
+        // The curated Safarti card takes one of the eight featured slots.
+        const spacesLeft = 7 - priorityRepos.length;
         const topOthers = filteredOtherRepos.slice(0, Math.max(0, spacesLeft));
         
         const finalRepos = [...priorityRepos, ...topOthers];
@@ -193,7 +190,7 @@ async function fetchGitHubData() {
         
         setTimeout(() => {
             // Clear skeletons
-            projectsGrid.innerHTML = '';
+            githubProjects.replaceChildren();
 
             finalRepos.forEach((repo, index) => {
                 const card = document.createElement('div');
@@ -223,11 +220,11 @@ async function fetchGitHubData() {
                         <div class="tech-stack">
                             <span>${language}</span>
                         </div>
-                        <a href="${repo.html_url}" target="_blank" class="glow-btn">View Project</a>
+                        <a href="${repo.html_url}" target="_blank" rel="noopener" class="glow-btn">View Project</a>
                     </div>
                 `;
                 
-                projectsGrid.appendChild(card);
+                githubProjects.appendChild(card);
                 
                 // Re-initialize tilt only on desktop
                 if (typeof VanillaTilt !== 'undefined' && !isMobileDevice) {
@@ -245,7 +242,9 @@ async function fetchGitHubData() {
 
     } catch (error) {
         console.error('Error fetching GitHub data:', error);
-        projectsGrid.innerHTML = '<p style="color: white; text-align: center;">Failed to load projects.</p>';
+        const message = document.createElement('p');
+        message.textContent = 'GitHub projects are temporarily unavailable.';
+        githubProjects.replaceChildren(message);
     }
 }
 

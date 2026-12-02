@@ -1,182 +1,144 @@
 #import "@preview/basic-resume:0.2.9": *
 
-// Put your personal information here, replacing mine
+// General AI-engineering resume. Tailor selected skills/projects to each role.
+// The employer is described by sector; do not substitute a different employer.
 #let name = "Albaraa I. Alsmail"
-#let location = "SYRIA, Damascus | Deir Ezzor"
-#let email = "albaraa.as.2002@gmail.com"
-#let github = "github.com/Chikobara"
-#let githubio = "chikobara.github.io"
-#let linkedin = "linkedin.com/in/albaraa-alsmail"
-#let phone = "+963 (988)-527682"
+#let email = "albaraa.i.alsmail@gmail.com"
+
+#set page(
+  footer: context align(right, text(size: 8pt, fill: rgb("#666666"))[
+    #name | #counter(page).display("1")
+  ]),
+)
 
 #show: resume.with(
   author: name,
-  // All the lines below are optional.
-  location: location,
+  location: "Rif Dimashq, Syria",
   email: email,
-  github: github,
-  personal-site: githubio,
-  linkedin: linkedin,
-  phone: phone,
+  phone: "+963 988 527682",
+  font: "Arial",
+  font-size: 11pt,
+  author-font-size: 24pt,
+  paper: "a4",
 )
+
+#set text(hyphenate: false)
+#set par(justify: false, leading: 0.58em, spacing: 0.55em)
+#set list(indent: 10pt, body-indent: 5pt, tight: false, spacing: 4pt)
+#show heading.where(level: 2): it => block(
+  above: 13pt, below: 7pt, sticky: true, width: 100%,
+  inset: (bottom: 4pt), stroke: (bottom: 0.4pt),
+)[
+  #text(size: 11pt, weight: "bold")[#upper(it.body)]
+]
+
+// Short headings and separate link/detail lines avoid collisions with dates.
+#let entry(title, dates, subtitle: none) = block(above: 9pt, below: 5pt, sticky: true)[
+  *#title* #h(1fr) #text(size: 10pt)[#dates]
+  #if subtitle != none [\ #text(size: 10.5pt)[#subtitle]]
+]
+
+#text(weight: "bold")[AI Engineer | Applied AI, LLMs & Full-Stack Development]
+\
+#link("https://chikobara.github.io")[chikobara.github.io]
+ | #link("https://github.com/Chikobara")[github.com/Chikobara]
+ | #link("https://linkedin.com/in/albaraa-alsmail")[linkedin.com/in/albaraa-alsmail]
 
 == Professional Summary
-Highly motivated Artificial Intelligence Engineer (Graduation: Sept 2025) with a strong foundation in deep learning, data manipulation, and full-stack system deployment. Proficient in Python (TensorFlow, Keras) and modern JavaScript (React, Next.js). Eager to leverage a research-driven background and end-to-end project ownership to solve complex, real-world problems.
+AI engineer and AI office manager developing local language-model, retrieval-augmented generation (RAG), and full-stack systems for healthcare. Experience in model evaluation, resource-efficient inference, and Arabic/English applications, with independent research and development in AI for astronomy.
+
+== Professional Experience
+#entry(
+  "AI Engineer & AI Office Manager", "Apr 2026 - Present",
+  subtitle: [Public-sector healthcare organization | Damascus, Syria],
+)
+
+- Lead technical work in the AI office, coordinating requirements and system integration with medical and VR teams.
+
+- Developed a local LLM-backed VR clinical simulation platform using Python and FastAPI, including Arabic/English objective structured clinical examination (OSCE) training with staged cases, SQLite persistence, and structured assessment.
+
+- Built a medical PDF-to-RAG pipeline with PyMuPDF, structured extraction, and rule-based chunking; evaluated retrieval quality on the indexed knowledge base.
+
+- Created medical LLM evaluation workflows covering long-context behavior, Arabic patient personas, retrieval checks, and knowledge leakage. Optimized local inference using QLoRA, PyTorch/CUDA, and GGUF quantization.
+
+- Contribute to an AI voice system for healthcare services, coordinating requirements and integration with local AI workflows.
+
+- Extended OpenEMR with a patient-referrals module using PHP, Twig, access controls, CSRF protection, parameterized SQL, and a right-to-left interface.
 
 == Technical Skills
-- *Programming Languages*: JavaScript, Python, C/C++, HTML/CSS, Java, Bash, R, Flutter, Dart
-- *Technologies*: Pandas, NumPy, scikit-learn, TensorFlow, Keras, XGBoost, Git, UNIX/Linux, Jupyter, Data Visualization (Matplotlib, Seaborn), GPU Computing (CUDA), Docker, Google Cloud Platform
-- *Open-Source Contributor & Linux Customization*
-- Developed a GNOME extension to enhance user experience and system customization.
-- Customized Hyprland and GNOME window managers, optimizing workflows and aesthetics.
-- Actively contribute to open-source projects on GitHub, engaging in commits, issues, pull requests, and discussions.
+*Languages:* Python, JavaScript/TypeScript, SQL, Bash, PHP. \
+*AI & machine learning:* PyTorch, TensorFlow, Hugging Face Transformers, scikit-learn, XGBoost, RAG, Qdrant, QLoRA, LLM evaluation. \
+*Web & data:* FastAPI, React, Next.js, REST APIs, SQLite, Pandas, NumPy. \
+*Tools & deployment:* Linux, Git, Docker, CUDA, llama.cpp, LM Studio, GGUF quantization.
 
 == Education
-#edu(
-  degree: "Bachelor's of ITE, Artificial Intelligence",
-  institution: "Al-Sham Private University",
-  location: "Damascus, SY",
-  dates: dates-helper(start-date: "Sep 2021", end-date: "Sep 2025"),
-  gpa: "2.77/4.0",
+#entry(
+  "Al-Sham Private University", "Sep 2021 - Sep 2025",
+  subtitle: [Bachelor's Degree in Information Technology Engineering \
+    Specialization: Artificial Intelligence | Damascus, Syria],
 )
-- Dean's List: Dr. George Karraz, Dr. Iyad Alkhayat, Dr. Afaf Alshalabi
-- Cumulative GPA: 2.77/4.0 | Completed in 4 years accelerated 5-year curriculum.
-- *Relevant Coursework*: Data Structures, Program Development, Microprocessors, Abstract Algebra, Linear Algebra, Discrete Mathematics, Multivariable & Single Variable Calculus, Principles and Practice of Comp Sci, Information Retrieval Systems, Expert Systems, Machine Learning, Neural Networks, Deep Learning.
-- Completed the degree in an accelerated timeframe by focusing on rigorous coursework and practical projects.
+Completed the five-year curriculum in four years.
 
+== Professional Affiliations
+#entry("Member, Syrian Astronomical Society", "Nov 2026 - Present")
 
-/*
-== Work Experience
+#pagebreak()
 
-
-#work(
-  title: "Title",
-  location: "Damascus, SY",
-  company: "Company",
-  dates: dates-helper(start-date: "Jun 2022", end-date: "Aug 2022"),
-)
--
--
-*/
-
-== Projects
-#project(
-  name: "Lumos Project is An AI-Driven Exoplanet Biosignature Classification.",
-  role: "LUMOS, AI Developer & Researcher",
-  dates: dates-helper(start-date: "Oct 2024", end-date: "Sep 2025"),
-  url: "chikobara.github.io/Lumos",
-)
-- Developed a full-stack AI pipeline to classify exoplanet biosignatures from low-SNR synthetic spectra.
-- External Validation: Successfully exhibited the project at Tech Expoland 2025, validating its technical quality and practical application.
-- Media Recognition - Project results and methodology were published in a detailed article by the Syrian Arab News Agency (SANA). Link to the article: https://sana.sy/locals/2316044/
-- Won the best project award in the *FMEE* (Faculty of Mechanical and Electrical Engineering) Exhibition 8th Edition 2025 in Damascus that was held on November 12th, 2025. 
-- *Certification of Appreciation* - Awarded by Syrian Research and Publication Society in the FMEE Exhibition 2025.
-- *Certification of Appreciation* - In application of the outstanding participation and efforts in the 2025 Exhibition of FMEE, Awarded by *Prof. Mohallab Aldawood* Dean of Faculty of the Mechanical and Electrical Engineering.
-
-#project(
-  name: "Memoir",
-  // Role is optional
-  role: "Memoir, Full-Stack/AI DEV",
-  // Dates is optional
-  dates: dates-helper(start-date: "Jul 2024", end-date: "Sep 2024"),
-  // URL is also optional
-  url: "open-memoir.vercel.app",
-)
-- Developed an open-source, real-time cross-platform note-taking app using Next.js, ElectronJS, React, and TypeScript.
-- Implemented a chatbot feature using the Gemini API to enhance user interactions.
-- Designed and optimized a scalable NoSQL backend (Convex) to ensure high performance and reliability for real-time collaboration.
-- Managed PR reviews, resolved bugs, and drove continuous open-source collaboration based on user feedback.
-
-#project(
-  name: "Arch Linux Hyprland Dotfiles",
-  role: "System Customizer & Developer",
-  dates: dates-helper(start-date: "Jul 2024", end-date: "Present"),
-  url: "github.com/Chikobara/dotfiles",
-)
-- Engineered a highly customized and aesthetic Arch Linux environment utilizing the Hyprland Wayland compositor.
-- Authored extensive configuration scripts in TypeScript and Bash, gaining massive community recognition with over 180 GitHub stars and multiple forks.
-
-#project(
-  name: "GPU-Switcher-Supergfxctl",
-  role: "Creator & Open Source Developer",
-  dates: dates-helper(start-date: "May 2024", end-date: "Present"),
-  url: "github.com/Chikobara/GPU-Switcher-Supergfxctl",
-)
-- Developed a GNOME Shell Extension in JavaScript to manage and seamlessly switch GPU profiles for ASUS laptops via Supergfxctl.
-- Actively maintained the open-source repository, resolving community issues and achieving significant adoption with over 30 GitHub stars.
-
-#project(
-  name: "Mojaz AI",
-  role: "Full-Stack AI Developer",
-  dates: dates-helper(start-date: "Mar 2026", end-date: "Present"),
-  url: "github.com/Chikobara/Mojaz-AI",
-)
-- Built an AI-driven newsletter generation platform featuring comprehensive multilingual (Arabic/English) support and Text-to-Speech integration.
-- Designed dynamic user-centric features, including persistent history management and customizable TTS voice moods with an interactive audio player.
-
-#project(
-  name: "Devices Price Classification System",
-  role: "Machine Learning Engineer",
-  dates: dates-helper(start-date: "Oct 2024", end-date: "Oct 2024"),
-  url: "github.com/Chikobara/Devices-Price-Classification-System",
-)
-- Created an end-to-end machine learning pipeline using Python to predict and classify device prices based on hardware specifications.
-- Conducted exploratory data analysis, feature engineering, and trained robust classification models, showcasing practical data science proficiency.
-
-== Professional Development & Extracurricular
-
-#project(
-  name: "Python For Everybody Specialization - Coursera",
-  dates: "Jul 2021",
-  url: "coursera.org/verify/N8K8SZACWR24",
+== Selected AI & Software Projects
+#entry(
+  "LUMOS | AI Developer & Researcher", "Oct 2024 - Present",
+  subtitle: [Exoplanet biosignature classification | #link("https://chikobara.github.io/Lumos")[Project]],
 )
 
-#project(
-  name: "Python Data Structures - Coursera",
-  dates: "Oct 2021",
-  url: "coursera.org/verify/VRJ4Q8TCX2TB",
+- Developed a full-stack AI pipeline to classify exoplanet biosignatures from low-signal-to-noise synthetic spectra as a graduation project, completed in September 2025.
+
+- Continue independent development toward a research study, reviewing model evaluation and the reliability of classification under weak-signal conditions.
+
+#entry(
+  "Safarti | Product Design & Prototyping", "Sep 2026 - Present",
+  subtitle: [Intercity bus booking | Independent project],
 )
 
+- Designed and iterated an interactive Arabic prototype with passenger, ticket office, and admin views. Modeled shared seat inventory and simulated payments and partial cancellations.
 
-#project(
-  name: "Using Python to Access Web Data - Coursera",
-  dates: "Dec 2021",
-  url: "coursera.org/verify/8CEUJRLBK4M2",
+- Verified QR ticket scanning and single-page A4 printing; the fourth prototype iteration passed 16 tests.
+
+#entry(
+  "Mojaz AI | Full-Stack AI Developer", "Mar 2026 - Present",
+  subtitle: [Multilingual newsletter generation | #link("https://github.com/Chikobara/Mojaz-AI")[GitHub]],
 )
 
+- Built an Arabic/English AI newsletter application with text-to-speech integration, persistent history, and an interactive audio player with configurable voice moods.
 
-#project(
-  name: "What is Data Science? - Coursera",
-  dates: "Sep 2023",
-  url: "coursera.org/verify/XFXJFKWMDYXH",
+#entry(
+  "Memoir | Full-Stack AI Developer", "Jul 2024 - Sep 2024",
+  subtitle: [Open-source note-taking application | #link("https://open-memoir.vercel.app")[Application]],
 )
 
-#project(
-  name: "Machine Learning with Python",
-  dates: "Jan 2025",
-  url: "coursera.org/verify/O8V2EE8WCBV5"
-)
+- Developed a cross-platform application using Next.js, React, TypeScript, and Electron, with a Convex backend for real-time data synchronization and a Gemini-powered chatbot.
 
-#extracurriculars(
-  activity: "IBM AI Engineering Professional Certificate",
-  dates: dates-helper(start-date: "Sep 2024", end-date: "Present"),
-)
+- Reviewed pull requests, resolved bugs, and incorporated feedback from open-source users.
+
+== Additional Engineering Projects
+
+- *GPU Switcher:* Created a JavaScript GNOME Shell extension for switching GPU profiles on ASUS laptops through Supergfxctl; maintained the repository and addressed community issues. #link("https://github.com/Chikobara/GPU-Switcher-Supergfxctl")[GitHub]
+
+- *Arch Linux / Hyprland:* Developed TypeScript and Bash configuration scripts to customize the desktop environment and automate personal workflows. #link("https://github.com/Chikobara/dotfiles")[GitHub]
+
+- *Device Price Classification:* Built a Python ML pipeline covering exploratory data analysis, feature engineering, and classification of devices by price category. #link("https://github.com/Chikobara/Devices-Price-Classification-System")[GitHub]
+
+== Awards & Recognition
+
+- *First Place among Al-Sham Private University projects*, FMEE Exhibition 2025, for LUMOS; received appreciation certificates from the Syrian Research and Publication Society and FMEE.
+
+- Presented LUMOS at Tech Expoland 2025; the project was featured by the Syrian Arab News Agency (SANA).
+
+== Professional Development
+
+- *Machine Learning with Python* - completed January 2025. #link("https://coursera.org/verify/O8V2EE8WCBV5")[Credential]
+
+- *IBM AI Engineering Professional Certificate* - in progress.
 
 == Languages
-Arabic: Native
-
-English: Advanced (Duolingo English Test) verify at: https://certs.duolingo.com/2ljdx1lswa4g8p5k
-
-
-// #extracurriculars(
-//   activity: "Science Olympiad Volunteering",
-//   dates: "Sep 2023 --- Present"
-// )
-// - Volunteer and write tests for tournaments, including LA Regionals and SoCal State \@ Caltech
-
-// #certificates(
-//   name: "OSCP",
-//   issuer: "Offensive Security",
-//   // url: "",
-//   date: "Oct 2024",
-// )
+*Arabic:* Native. \
+*English:* Upper-intermediate (CEFR B2); Duolingo English Test: 115/160. #link("https://certs.duolingo.com/2ljdx1lswa4g8p5k")[Score report]
