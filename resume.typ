@@ -133,11 +133,9 @@ Completed the five-year curriculum in four years.
 
 - Presented LUMOS at Tech Expoland 2025; the project was featured by the Syrian Arab News Agency (SANA).
 
-== Professional Development
+== Certifications
 
-- *Machine Learning with Python* - completed January 2025. #link("https://coursera.org/verify/O8V2EE8WCBV5")[Credential]
-
-- *IBM AI Engineering Professional Certificate* - in progress.
+- *Machine Learning with Python* - IBM, January 2025. #link("https://coursera.org/verify/O8V2EE8WCBV5")[Credential]
 
 == Languages
 *Arabic:* Native. \
