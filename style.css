@@ -298,6 +298,10 @@ section {
     scroll-margin-top: 6rem;
 }
 
+#experience {
+    scroll-margin-top: 4.5rem;
+}
+
 #safarti h3 span {
     font-family: 'Inter', sans-serif;
 }
@@ -460,10 +464,24 @@ section {
     text-shadow: 0 0 5px var(--secondary-accent);
 }
 
-.other-skills a {
+.other-skills a,
+.detail-link {
     color: var(--secondary-accent);
     text-decoration: underline;
     text-underline-offset: 0.18em;
+}
+
+.portfolio-detail {
+    margin-top: 2rem;
+}
+
+.portfolio-meta {
+    color: #bfaec2;
+    line-height: 1.6;
+}
+
+.portfolio-meta + ul {
+    margin-top: 1rem;
 }
 
 /* Education */

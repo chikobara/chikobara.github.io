@@ -146,10 +146,15 @@ const extendedProjects = document.getElementById('extended-projects');
 const username = 'Chikobara';
 const featuredLimit = 7; // Safarti occupies the eighth featured slot.
 const priorityNames = new Set(['lumos', 'memoir-app']);
-const descriptionFallbacks = new Map([
-    ['memoir-app', 'Open-source note-taking app with real-time synchronization and an AI chatbot.'],
-]);
 const projectDetails = new Map([
+    ['lumos', {
+        badge: 'AI Research',
+        description: 'Machine learning for exoplanet biosignature classification using noisy synthetic spectra. Ongoing research evaluates model reliability under weak-signal conditions.',
+    }],
+    ['memoir-app', {
+        description: 'Open-source note-taking app with real-time sync and a Gemini-powered chatbot. Contributed full-stack features, reviewed pull requests, and fixed bugs.',
+        tags: ['Next.js', 'Electron', 'Convex'],
+    }],
     ['dotfiles', {
         badge: 'Linux configuration',
         description: 'Personal Arch Linux configuration for Hyprland, with desktop settings and workflow scripts.',
@@ -211,7 +216,7 @@ function createProjectCard(repo) {
     card.querySelector('.star-count span').textContent = stars;
     card.querySelector('.badge').textContent = details?.badge ?? language;
     const description = card.querySelector('p');
-    description.textContent = details?.description || repo.description || descriptionFallbacks.get(key) || 'View the repository for project details.';
+    description.textContent = details?.description || repo.description || 'View the repository for project details.';
     if (details?.tags?.length) {
         const tags = document.createElement('div');
         tags.className = 'tech-stack';
