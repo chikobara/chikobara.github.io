@@ -638,9 +638,22 @@ section {
     width: min(100%, 9rem);
     height: auto;
     aspect-ratio: 1;
-    object-fit: contain;
-    border-radius: 10px;
-    background: #f8f6fb;
+    object-fit: cover;
+}
+
+/* Keep the original artwork and hide only the blank corners around each emblem. */
+.credential-art--ibm-ml img {
+    clip-path: ellipse(48% 48.6% at 50% 49.7%);
+}
+
+.credential-art--nasa-2024 img {
+    clip-path: circle(45.8%);
+    transform: scale(1.05);
+}
+
+.credential-art--crew-10 img {
+    clip-path: circle(43.5%);
+    transform: scale(1.1);
 }
 
 .credential-art figcaption {
